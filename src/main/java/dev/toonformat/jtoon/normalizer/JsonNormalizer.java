@@ -17,6 +17,8 @@ import tools.jackson.databind.node.ShortNode;
 import tools.jackson.databind.node.StringNode;
 import java.math.BigDecimal;
 import java.math.BigInteger;
+import java.sql.Time;
+import java.sql.Timestamp;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -25,6 +27,7 @@ import java.time.OffsetDateTime;
 import java.time.ZoneId;
 import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
+import java.time.temporal.TemporalAccessor;
 import java.util.Calendar;
 import java.util.Collection;
 import java.util.Date;
@@ -250,11 +253,11 @@ public final class JsonNormalizer {
             case OffsetDateTime offsetDateTime -> formatTemporal(offsetDateTime, DateTimeFormatter.ISO_OFFSET_DATE_TIME);
             case Calendar calendar -> StringNode.valueOf(calendar.toInstant().toString());
             case Instant instant -> StringNode.valueOf(instant.toString());
-            case java.sql.Timestamp timestamp ->
+            case Timestamp timestamp ->
                 formatTemporal(timestamp.toLocalDateTime(), DateTimeFormatter.ISO_LOCAL_DATE_TIME);
             case java.sql.Date date ->
                 formatTemporal(date.toLocalDate(), DateTimeFormatter.ISO_LOCAL_DATE);
-            case java.sql.Time time -> formatTemporal(time.toLocalTime(), DateTimeFormatter.ISO_LOCAL_TIME);
+            case Time time -> formatTemporal(time.toLocalTime(), DateTimeFormatter.ISO_LOCAL_TIME);
             case Date date ->
                 StringNode.valueOf(LocalDate.ofInstant(date.toInstant(), ZoneId.systemDefault()).toString());
             default -> null;
@@ -265,7 +268,7 @@ public final class JsonNormalizer {
      * Helper method to format temporal values consistently.
      */
     private static <T> JsonNode formatTemporal(final T temporal, final DateTimeFormatter formatter) {
-        return StringNode.valueOf(formatter.format((java.time.temporal.TemporalAccessor) temporal));
+        return StringNode.valueOf(formatter.format((TemporalAccessor) temporal));
     }
 
     /**
