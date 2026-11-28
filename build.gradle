@@ -211,32 +211,10 @@ tasks.withType(JavaCompile).configureEach {
         option('NullAway:AnnotatedPackages', 'dev.toonformat')
         // Generated-Code ignore (Jackson, etc.)
         option('NullAway:TreatGeneratedAsUnannotated', 'true')
-        // Read @NullMarked/@Nullable from JSpecify instead of NullAway's legacy annotations.
-        // Every package in this project is already @NullMarked, so the contract is declared;
-        // this makes NullAway actually honour it (and lets RedundantNullCheck reason about it).
+        // Read @NullMarked/@Nullable from JSpecify
         option('NullAway:JSpecifyMode', 'true')
 
         // ---- Checks promoted from WARN to ERROR ----
-        // Checkstyle (ignoreFailures = true) and PMD (ignoreFailures = true) cannot fail the
-        // build, so Error Prone is the only compile-time gate. These checks are already enabled
-        // at their default WARN severity and are clean in this codebase; promoting them turns
-        // "reported somewhere" into "cannot merge a regression".
-        // Duplicates of PMD rules are kept deliberately: PMD only warns, Error Prone blocks.
-        //   DefaultCharset            <-> PMD RelianceOnDefaultCharset
-        //   StringCaseLocaleUsage     <-> PMD UseLocaleWithCaseConversions
-        //   UnusedVariable/UnusedMethod <-> PMD UnusedPrivateField/UnusedLocalVariable,
-        //                                  SpotBugs URF_UNREAD_FIELD/UPM_UNCALLED_PRIVATE_METHOD
-        //   UnnecessaryAssignment     <-> PMD UnusedAssignment
-        //   UnicodeEscape             <-> Checkstyle AvoidEscapedUnicodeCharacters
-        //   EqualsHashCode            <-> Checkstyle EqualsHashCode
-        //   SystemOut                 <-> PMD SystemPrintln
-        // Checks that only Error Prone covers, because the equivalent PMD rule is excluded:
-        //   EmptyCatch                (PMD EmptyCatchBlock excluded)
-        //   ReferenceEquality         (PMD CompareObjectsWithEquals excluded)
-        //   ObjectEqualsForPrimitives (PMD CompareObjectsWithEquals excluded)
-        //   UnnecessaryParentheses    (PMD UselessParentheses excluded)
-        //   DeeplyNested              (PMD AvoidDeeplyNestedIfStmts/CognitiveComplexity/NPathComplexity excluded)
-        //   JdkObsolete               (PMD UseArrayListInsteadOfVector excluded)
         check('DefaultCharset', CheckSeverity.ERROR)
         check('StringCaseLocaleUsage', CheckSeverity.ERROR)
         check('UnusedVariable', CheckSeverity.ERROR)
@@ -265,18 +243,17 @@ tasks.withType(JavaCompile).configureEach {
         check('SystemOut', CheckSeverity.ERROR)
         check('PrivateConstructorForUtilityClass', CheckSeverity.ERROR)
         check('InterruptedExceptionSwallowed', CheckSeverity.ERROR)
-        check('BootclasspathShadowing', CheckSeverity.ERROR) // new in Error Prone 2.53.0
+        check('BootclasspathShadowing', CheckSeverity.ERROR)
 
         // ---- Checks enabled at WARN ----
         // Real findings today, tracked as cleanup work rather than blocking the build.
-        check('UnnecessarilyFullyQualified', CheckSeverity.WARN) // PMD UnnecessaryFullyQualifiedName covers it only as a report
+        check('UnnecessarilyFullyQualified', CheckSeverity.WARN)
         check('UnnecessaryBoxedVariable', CheckSeverity.WARN)
 
         // ---- Explicitly disabled ----
-        // Conflicts with Checkstyle FinalParameters + FinalLocalVariable, which require `final`
-        // on parameters and locals. Enabling this produces >1000 contradicting findings.
+        // Conflicts with Checkstyle FinalParameters 
         disable('UnnecessaryFinal')
-        // Conflicts with PMD UseExplicitTypes (active in the main ruleset).
+        // Conflicts with PMD UseExplicitTypes
         disable('Var')
     }
 }
