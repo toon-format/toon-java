@@ -180,10 +180,10 @@ dependencies {
 
     // NullAway + Error Prone for compile-time null safety
     errorprone 'com.uber.nullaway:nullaway:0.14.4'
-    // Pin error_prone_core to 2.52.0 (requires Java 21)
-    errorprone('com.google.errorprone:error_prone_core:2.52.0') {
+    // Pin error_prone_core to 2.53.0 (requires Java 21)
+    errorprone('com.google.errorprone:error_prone_core:2.53.0') {
         version {
-            strictly '2.52.0'
+            strictly '2.53.0'
         }
     }
     api 'org.jspecify:jspecify:1.0.1'
@@ -204,12 +204,80 @@ import org.cyclonedx.model.Component
 
 tasks.withType(JavaCompile).configureEach {
     options.errorprone {
+        // ---- NullAway ----
         // NullAway as ERROR-Level for main source set
         check('NullAway', CheckSeverity.ERROR)
         // Annotate Packages
         option('NullAway:AnnotatedPackages', 'dev.toonformat')
         // Generated-Code ignore (Jackson, etc.)
         option('NullAway:TreatGeneratedAsUnannotated', 'true')
+        // Read @NullMarked/@Nullable from JSpecify instead of NullAway's legacy annotations.
+        // Every package in this project is already @NullMarked, so the contract is declared;
+        // this makes NullAway actually honour it (and lets RedundantNullCheck reason about it).
+        option('NullAway:JSpecifyMode', 'true')
+
+        // ---- Checks promoted from WARN to ERROR ----
+        // Checkstyle (ignoreFailures = true) and PMD (ignoreFailures = true) cannot fail the
+        // build, so Error Prone is the only compile-time gate. These checks are already enabled
+        // at their default WARN severity and are clean in this codebase; promoting them turns
+        // "reported somewhere" into "cannot merge a regression".
+        // Duplicates of PMD rules are kept deliberately: PMD only warns, Error Prone blocks.
+        //   DefaultCharset            <-> PMD RelianceOnDefaultCharset
+        //   StringCaseLocaleUsage     <-> PMD UseLocaleWithCaseConversions
+        //   UnusedVariable/UnusedMethod <-> PMD UnusedPrivateField/UnusedLocalVariable,
+        //                                  SpotBugs URF_UNREAD_FIELD/UPM_UNCALLED_PRIVATE_METHOD
+        //   UnnecessaryAssignment     <-> PMD UnusedAssignment
+        //   UnicodeEscape             <-> Checkstyle AvoidEscapedUnicodeCharacters
+        //   EqualsHashCode            <-> Checkstyle EqualsHashCode
+        //   SystemOut                 <-> PMD SystemPrintln
+        // Checks that only Error Prone covers, because the equivalent PMD rule is excluded:
+        //   EmptyCatch                (PMD EmptyCatchBlock excluded)
+        //   ReferenceEquality         (PMD CompareObjectsWithEquals excluded)
+        //   ObjectEqualsForPrimitives (PMD CompareObjectsWithEquals excluded)
+        //   UnnecessaryParentheses    (PMD UselessParentheses excluded)
+        //   DeeplyNested              (PMD AvoidDeeplyNestedIfStmts/CognitiveComplexity/NPathComplexity excluded)
+        //   JdkObsolete               (PMD UseArrayListInsteadOfVector excluded)
+        check('DefaultCharset', CheckSeverity.ERROR)
+        check('StringCaseLocaleUsage', CheckSeverity.ERROR)
+        check('UnusedVariable', CheckSeverity.ERROR)
+        check('UnusedMethod', CheckSeverity.ERROR)
+        check('UnnecessaryAssignment', CheckSeverity.ERROR)
+        check('UnicodeEscape', CheckSeverity.ERROR)
+        check('EqualsHashCode', CheckSeverity.ERROR)
+        check('UnnecessaryParentheses', CheckSeverity.ERROR)
+        check('ReferenceEquality', CheckSeverity.ERROR)
+        check('ObjectEqualsForPrimitives', CheckSeverity.ERROR)
+        check('EmptyCatch', CheckSeverity.ERROR)
+        check('FallThrough', CheckSeverity.ERROR)
+        check('DuplicateBranches', CheckSeverity.ERROR)
+        check('MissingCasesInEnumSwitch', CheckSeverity.ERROR)
+        check('PatternMatchingInstanceof', CheckSeverity.ERROR)
+        check('MissingOverride', CheckSeverity.ERROR)
+        check('MutablePublicArray', CheckSeverity.ERROR)
+        check('ExposedPrivateType', CheckSeverity.ERROR)
+        check('JdkObsolete', CheckSeverity.ERROR)
+        check('NullOptional', CheckSeverity.ERROR)
+        check('NullableOptional', CheckSeverity.ERROR)
+        check('TypeParameterUnusedInFormals', CheckSeverity.ERROR)
+        check('DeeplyNested', CheckSeverity.ERROR)
+        check('ReturnValueIgnored', CheckSeverity.ERROR)
+        // API hygiene for a published library
+        check('SystemOut', CheckSeverity.ERROR)
+        check('PrivateConstructorForUtilityClass', CheckSeverity.ERROR)
+        check('InterruptedExceptionSwallowed', CheckSeverity.ERROR)
+        check('BootclasspathShadowing', CheckSeverity.ERROR) // new in Error Prone 2.53.0
+
+        // ---- Checks enabled at WARN ----
+        // Real findings today, tracked as cleanup work rather than blocking the build.
+        check('UnnecessarilyFullyQualified', CheckSeverity.WARN) // PMD UnnecessaryFullyQualifiedName covers it only as a report
+        check('UnnecessaryBoxedVariable', CheckSeverity.WARN)
+
+        // ---- Explicitly disabled ----
+        // Conflicts with Checkstyle FinalParameters + FinalLocalVariable, which require `final`
+        // on parameters and locals. Enabling this produces >1000 contradicting findings.
+        disable('UnnecessaryFinal')
+        // Conflicts with PMD UseExplicitTypes (active in the main ruleset).
+        disable('Var')
     }
 }
 
@@ -218,6 +286,10 @@ tasks.compileTestJava {
     options.errorprone {
         disable('NullAway')
         excludedPaths = '.*/build/generated/.*'
+        // Test fixtures such as TestPojos are deliberately non-instantiable holders of records.
+        check('PrivateConstructorForUtilityClass', CheckSeverity.OFF)
+        // Test code is not part of the published artifact; keep the compile log readable.
+        check('UnnecessarilyFullyQualified', CheckSeverity.OFF)
     }
 }
 
