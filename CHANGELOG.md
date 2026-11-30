@@ -6,6 +6,16 @@ This project adheres to Semantic Versioning and follows a Keep a Changelog-like 
 
 ## [Unreleased]
 
+## [2.0.10] - 2026-11-30
+
+### Fixed
+
+-   **Decoder:** `key: []` inside a list-item object now decodes as an empty array instead of the literal string `"[]"` (§4, §10). All three list-item paths share `ObjectDecoder.parseFieldScalar`, so the rule applies uniformly.
+
+### Changed
+
+-   **Dependencies:** CycloneDX BOM plugin 3.5.1 → 3.6.1; NullAway 0.14.3 → 0.14.4; Gradle wrapper 9.9.1 → 9.9.2.
+
 ## [2.0.9] - 2026-11-14
 
 ### Added
@@ -316,7 +326,8 @@ This project adheres to Semantic Versioning and follows a Keep a Changelog-like 
 -   Delimiter options (comma, tab, pipe) and optional length marker.
 -   Comprehensive README with specification overview and examples.
 
-[Unreleased]: https://github.com/toon-format/toon-java/compare/v2.0.9...HEAD
+[Unreleased]: https://github.com/toon-format/toon-java/compare/v2.0.10...HEAD
+[2.0.10]: https://github.com/toon-format/toon-java/releases/tag/v2.0.10
 [2.0.9]: https://github.com/toon-format/toon-java/releases/tag/v2.0.9
 [2.0.1]: https://github.com/toon-format/toon-java/compare/v2.0.0...v2.0.1
 [2.0.0]: https://github.com/toon-format/toon-java/compare/v1.0.9...v2.0.0

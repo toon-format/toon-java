@@ -214,14 +214,8 @@ public final class ListItemDecoder {
         context.currentLine++;
 
         final Map<String, Object> item = new LinkedHashMap<>();
-        final Object parsedValue;
-        // If no next line exists, handle a simple case
-        if (context.currentLine >= context.lines.length) {
-            parsedValue = value.isEmpty() ? new LinkedHashMap<>() : PrimitiveDecoder.parse(value, context);
-        } else {
-            // List item is at depth + 1, so pass depth + 1 to parseObjectItemValue
-            parsedValue = ObjectDecoder.parseObjectItemValue(value, depth + 1, context);
-        }
+        // List item is at depth + 1, so pass depth + 1 to parseObjectItemValue
+        final Object parsedValue = ObjectDecoder.parseObjectItemValue(value, depth + 1, context);
         DecodeHelper.checkDuplicateKey(item, key, context);
         item.put(key, parsedValue);
         parseListItemFields(item, depth, context);

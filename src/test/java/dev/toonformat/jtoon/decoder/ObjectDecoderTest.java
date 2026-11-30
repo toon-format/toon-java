@@ -315,8 +315,8 @@ class ObjectDecoderTest {
         }
 
         @Test
-        @DisplayName("GIVEN bracket pair value => parsed as string, not empty list")
-        void parseFieldValue_bracketPairStaysString() {
+        @DisplayName("GIVEN bracket pair value => empty list (§4, §9.1)")
+        void parseFieldValue_bracketPairBecomesEmptyList() {
             // Given
             setUpContext("key: []");
             context.currentLine = 0;
@@ -325,7 +325,7 @@ class ObjectDecoderTest {
             final Object parseFieldValue = ObjectDecoder.parseFieldValue("[]", 0, context);
 
             // Then
-            assertEquals("[]", parseFieldValue);
+            assertEquals(List.of(), parseFieldValue);
             assertEquals(1, context.currentLine);
         }
 
