@@ -223,15 +223,19 @@ public final class ObjectDecoder {
 
     /**
      * Parses a field value that does not open a nested scope: a blank value
-     * becomes an empty object, any other value a primitive.
+     * becomes an empty object, the literal {@code []} an empty array (§4, §9.1),
+     * any other value a primitive.
      *
      * @param value   the value string to parse
      * @param context decode an object to deal with lines, delimiter and options
-     * @return the parsed value (Map or primitive)
+     * @return the parsed value (Map, List, or primitive)
      */
-    private static Object parseFieldScalar(final String value, final DecodeContext context) {
+    static Object parseFieldScalar(final String value, final DecodeContext context) {
         if (value.isEmpty()) {
             return new LinkedHashMap<>();
+        }
+        if ("[]".equals(value)) {
+            return List.of();
         }
         return PrimitiveDecoder.parse(value, context);
     }
@@ -296,6 +300,6 @@ public final class ObjectDecoder {
         }
 
         // Handle empty value without nested content or non-empty value
-        return isEmpty ? new LinkedHashMap<>() : PrimitiveDecoder.parse(value, context);
+        return parseFieldScalar(value, context);
     }
 }

@@ -218,17 +218,7 @@ public final class KeyDecoder {
      * @return the parsed value (Map, List, or primitive)
      */
     private static Object parseKeyValue(final String value, final int depth, final DecodeContext context) {
-        return ObjectDecoder.parseValueWithNestedScope(value, depth, context, KeyDecoder::parseScalarValue);
-    }
-
-    private static Object parseScalarValue(final String value, final DecodeContext context) {
-        if (value.isEmpty()) {
-            return new LinkedHashMap<>();
-        }
-        if ("[]".equals(value)) {
-            return List.of();
-        }
-        return PrimitiveDecoder.parse(value, context);
+        return ObjectDecoder.parseValueWithNestedScope(value, depth, context, ObjectDecoder::parseFieldScalar);
     }
 
     /**

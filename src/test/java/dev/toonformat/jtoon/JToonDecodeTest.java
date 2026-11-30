@@ -447,6 +447,36 @@ public class JToonDecodeTest {
             assertEquals(2L, item2.get("id"));
             assertEquals("Second", item2.get("name"));
         }
+
+        @Test
+        @DisplayName("should decode empty array fields of list-item objects (§4, §10)")
+        void testListArrayWithEmptyArrayFields() {
+            // Given
+            final String toon = """
+                items[2]:
+                  - id: 1
+                    tags: []
+                  - tags: []
+                    id: 2
+                """;
+
+            // When
+            final Object result = JToon.decode(toon);
+
+            // Then
+            @SuppressWarnings("unchecked")
+            final Map<String, Object> map = (Map<String, Object>) result;
+            @SuppressWarnings("unchecked")
+            final List<Object> items = (List<Object>) map.get("items");
+
+            @SuppressWarnings("unchecked")
+            final Map<String, Object> item1 = (Map<String, Object>) items.get(0);
+            assertEquals(List.of(), item1.get("tags"));
+
+            @SuppressWarnings("unchecked")
+            final Map<String, Object> item2 = (Map<String, Object>) items.get(1);
+            assertEquals(List.of(), item2.get("tags"));
+        }
     }
 
     @Nested
