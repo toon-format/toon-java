@@ -175,9 +175,9 @@ public final class JsonNormalizer {
     }
 
     /**
-     * Normalizes Double values handling special cases.
+     * Normalizes {@code double} values handling special cases.
      */
-    private static JsonNode normalizeDouble(final Double value) {
+    private static JsonNode normalizeDouble(final double value) {
         if (!Double.isFinite(value)) {
             return NullNode.getInstance();
         }
@@ -189,9 +189,9 @@ public final class JsonNormalizer {
     }
 
     /**
-     * Normalizes Float values handling special cases.
+     * Normalizes {@code float} values handling special cases.
      */
-    private static JsonNode normalizeFloat(final Float value) {
+    private static JsonNode normalizeFloat(final float value) {
         return Float.isFinite(value)
             ? FloatNode.valueOf(value)
             : NullNode.getInstance();
@@ -200,14 +200,14 @@ public final class JsonNormalizer {
     /**
      * Attempts to convert a double to a long if it's a whole number.
      */
-    private static Optional<JsonNode> tryConvertToLong(final Double value) {
+    private static Optional<JsonNode> tryConvertToLong(final double value) {
         if (value != Math.floor(value)) {
             return Optional.empty();
         }
         if (value > Long.MAX_VALUE || value < Long.MIN_VALUE) {
             return Optional.empty();
         }
-        final long longVal = value.longValue();
+        final long longVal = (long) value;
         return Optional.of(LongNode.valueOf(longVal));
     }
 
