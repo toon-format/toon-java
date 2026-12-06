@@ -75,6 +75,9 @@ jobs:
       - name: Build with Gradle
         run: ./gradlew build --write-verification-metadata sha256
 
+      - name: Verify dependency verification metadata
+        run: ./gradlew build --dependency-verification=strict --no-configuration-cache
+
       - name: Validate Maven Central credentials
         if: steps.skip_duplicate.outputs.skip != 'true'
         run: |

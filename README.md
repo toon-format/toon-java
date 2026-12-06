@@ -331,13 +331,12 @@ after the first encode/decode throws `IllegalStateException`.
 # Run tests only
 ./gradlew test
 
-# Regenerate dependency verification metadata (cold cache required:
-# a warm cache skips cached .pom/.module files and they get no checksum entry).
+# Regenerate dependency verification metadata.
 rm -f gradle/verification-metadata.xml
 GRADLE_USER_HOME="$(mktemp -d)" ./gradlew --write-verification-metadata sha256 build cyclonedxBom -x test
 
-# Verify (must pass without the --write flag)
-./gradlew build cyclonedxBom -x test
+# Verify strictly
+./gradlew build --dependency-verification=strict --no-configuration-cache
 ```
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for full development guidelines.
