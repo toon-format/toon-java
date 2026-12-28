@@ -6,6 +6,17 @@ This project adheres to Semantic Versioning and follows a Keep a Changelog-like 
 
 ## [Unreleased]
 
+## [3.0.3] - 2026-12-28
+
+### Fixed
+
+-   **Encoder:** `NaN` and the infinities (`Double`/`Float`) in records and other objects converted by Jackson are now encoded as `null` instead of leaking into the output (`PrimitiveEncoder` checks `NumericNode.isNaN()`; TOON has no such numbers, spec §3). Values supplied as maps were already normalised to `null` by `JsonNormalizer`; records bypassed it. Covers scalar record fields, tabular rows of records and bare `JsonNode` input. New `NonFiniteNumbersTest`.
+
+### Changed
+
+-   **Dependencies updated:** Jackson databind 3.3.1.
+-   **Internal cleanup (no API change):** `JsonNormalizer.normalizeDouble`/`normalizeFloat`/`tryConvertToLong` now take primitive `double`/`float` instead of boxed types.
+
 ## [3.0.2] - 2026-11-30
 
 ### Fixed
@@ -330,7 +341,8 @@ This project adheres to Semantic Versioning and follows a Keep a Changelog-like 
 -   Delimiter options (comma, tab, pipe) and optional length marker.
 -   Comprehensive README with specification overview and examples.
 
-[Unreleased]: https://github.com/toon-format/toon-java/compare/v3.0.2...HEAD
+[Unreleased]: https://github.com/toon-format/toon-java/compare/v3.0.3...HEAD
+[3.0.3]: https://github.com/toon-format/toon-java/releases/tag/v3.0.3
 [3.0.2]: https://github.com/toon-format/toon-java/releases/tag/v3.0.2
 [3.0.1]: https://github.com/toon-format/toon-java/releases/tag/v3.0.1
 [2.0.1]: https://github.com/toon-format/toon-java/compare/v2.0.0...v2.0.1
