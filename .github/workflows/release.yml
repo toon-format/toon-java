@@ -67,7 +67,7 @@ jobs:
           cat gradle.properties
 
       - name: Set up JDK
-        uses: actions/setup-java@v6.1.0
+        uses: actions/setup-java@v6.3.0
         with:
           java-version: ${{ steps.get_branch.outputs.java }}
           distribution: 'temurin'
@@ -86,6 +86,9 @@ jobs:
 
       - name: Build with Gradle
         run: ./gradlew build --write-verification-metadata sha256
+
+      - name: Verify dependency verification metadata
+        run: ./gradlew build --dependency-verification=strict --no-configuration-cache
 
       - name: Validate Maven Central credentials
         if: steps.skip_duplicate.outputs.skip != 'true'

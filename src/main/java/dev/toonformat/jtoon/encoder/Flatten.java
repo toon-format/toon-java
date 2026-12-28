@@ -64,6 +64,8 @@ public final class Flatten {
      * @param remainingDepth  the remaining depth of the object
      * @return a {@link FoldResult}, or null if folding is not possible
      */
+    // Keep the boxed parameter: this is public API and changing it would break binary compatibility.
+    @SuppressWarnings("UnnecessaryBoxedVariable")
     @Nullable
     public static FoldResult tryFoldKeyChain(final String key,
                                                final JsonNode value,

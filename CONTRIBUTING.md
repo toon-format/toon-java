@@ -103,7 +103,7 @@ Common Gradle tasks you'll use:
 
 This project uses [Gradle Dependency Verification](https://docs.gradle.org/current/userguide/dependency_verification.html) to ensure build reproducibility. All dependency checksums are stored in `gradle/verification-metadata.xml`.
 
-When you **add or update dependencies**, you must regenerate the verification metadata before pushing:
+Verification is **disabled for regular builds** (`org.gradle.dependency.verification=off` in `gradle.properties`). Only the release workflow regenerates and strictly verifies the metadata:
 
 ```bash
 # Delete first: --write-verification-metadata MERGES into an existing file rather
@@ -113,9 +113,12 @@ rm -f gradle/verification-metadata.xml
 
 # Regenerate verification metadata (includes build and CycloneDX SBOM configurations)
 ./gradlew --write-verification-metadata sha256 build cyclonedxBom -x test
+
+# Prove the regenerated file is complete (write mode tolerates missing checksums)
+./gradlew build --dependency-verification=strict --no-configuration-cache
 ```
 
-Commit the updated `gradle/verification-metadata.xml` with your dependency changes. The CI build will **fail** if checksums are missing. The `update-verification` workflow applies the same delete-then-regenerate procedure on every push to `main`/`develop`, so the committed file always matches the current dependency graph exactly.
+You normally do not need to run this locally; the release workflow performs it and commits the updated metadata.
 
 ## SPEC Compliance
 

@@ -1493,7 +1493,7 @@ class JsonNormalizerTest {
             final double million = 1_000_000d;
             final Double input = million;
             // When
-            final Object result = invokePrivateStatic("tryConvertToLong", new Class[]{Double.class}, input);
+            final Object result = invokePrivateStatic("tryConvertToLong", new Class[]{double.class}, input);
             // Then
             assertInstanceOf(Optional.class, result);
             final Optional<?> opt = (Optional<?>) result;
@@ -1508,7 +1508,7 @@ class JsonNormalizerTest {
             // Given
             final Double input = 3.14;
             // When
-            final Object result = invokePrivateStatic("tryConvertToLong", new Class[]{Double.class}, input);
+            final Object result = invokePrivateStatic("tryConvertToLong", new Class[]{double.class}, input);
             // Then
             assertInstanceOf(Optional.class, result);
             assertTrue(((Optional<?>) result).isEmpty());
@@ -1521,7 +1521,7 @@ class JsonNormalizerTest {
             // Given
             final Double input = (double) Long.MAX_VALUE + 1000d;
             // When
-            final Object result = invokePrivateStatic("tryConvertToLong", new Class[]{Double.class}, input);
+            final Object result = invokePrivateStatic("tryConvertToLong", new Class[]{double.class}, input);
             // Then
             assertInstanceOf(Optional.class, result);
             assertFalse(((Optional<?>) result).isEmpty());
@@ -1534,7 +1534,7 @@ class JsonNormalizerTest {
             // Given
             final Double input = (double) Long.MIN_VALUE - 1000d;
             // When
-            final Object result = invokePrivateStatic("tryConvertToLong", new Class[]{Double.class}, input);
+            final Object result = invokePrivateStatic("tryConvertToLong", new Class[]{double.class}, input);
             // Then
             assertInstanceOf(Optional.class, result);
             assertFalse(((Optional<?>) result).isEmpty());
@@ -1546,7 +1546,7 @@ class JsonNormalizerTest {
             // Given
             final Double input = (double) 3.14;
             // When
-            final Object result = invokePrivateStatic("tryConvertToLong", new Class[]{Double.class}, input);
+            final Object result = invokePrivateStatic("tryConvertToLong", new Class[]{double.class}, input);
             // Then
             assertInstanceOf(Optional.class, result);
             assertTrue(((Optional<?>) result).isEmpty());
@@ -1558,7 +1558,7 @@ class JsonNormalizerTest {
             // Given
             final Double input = (double) 10.0;
             // When
-            final Object result = invokePrivateStatic("tryConvertToLong", new Class[]{Double.class}, input);
+            final Object result = invokePrivateStatic("tryConvertToLong", new Class[]{double.class}, input);
             // Then
             assertInstanceOf(Optional.class, result);
             assertFalse(((Optional<?>) result).isEmpty());
@@ -1570,7 +1570,7 @@ class JsonNormalizerTest {
             // Given
             final Double input = (double) Long.MAX_VALUE + 1;
             // When
-            final Object result = invokePrivateStatic("tryConvertToLong", new Class[]{Double.class}, input);
+            final Object result = invokePrivateStatic("tryConvertToLong", new Class[]{double.class}, input);
             // Then
             assertInstanceOf(Optional.class, result);
             assertFalse(((Optional<?>) result).isEmpty());
@@ -1582,7 +1582,7 @@ class JsonNormalizerTest {
             // Given
             final Double input = (double) Long.MIN_VALUE - 1;
             // When
-            final Object result = invokePrivateStatic("tryConvertToLong", new Class[]{Double.class}, input);
+            final Object result = invokePrivateStatic("tryConvertToLong", new Class[]{double.class}, input);
             // Then
             assertInstanceOf(Optional.class, result);
             assertFalse(((Optional<?>) result).isEmpty());
@@ -1606,7 +1606,7 @@ class JsonNormalizerTest {
             // Given
             final Double input = (double) -5.7;
             // When
-            final Object result = invokePrivateStatic("tryConvertToLong", new Class[]{Double.class}, input);
+            final Object result = invokePrivateStatic("tryConvertToLong", new Class[]{double.class}, input);
             // Then
             assertInstanceOf(Optional.class, result);
             assertTrue(((Optional<?>) result).isEmpty());
@@ -1618,7 +1618,7 @@ class JsonNormalizerTest {
             // Given
             final Double input = (double) -8.0;
             // When
-            final Object result = invokePrivateStatic("tryConvertToLong", new Class[]{Double.class}, input);
+            final Object result = invokePrivateStatic("tryConvertToLong", new Class[]{double.class}, input);
             // Then
             assertInstanceOf(Optional.class, result);
             assertFalse(((Optional<?>) result).isEmpty());

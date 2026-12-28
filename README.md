@@ -378,10 +378,12 @@ Java 25+) yourself. Calling `configure` after the first encode/decode throws
 # Run tests only
 ./gradlew test
 
-# Update dependency verification metadata (required when adding/updating dependencies).
-# Delete first: --write-verification-metadata merges, it does not replace.
+# Regenerate dependency verification metadata.
 rm -f gradle/verification-metadata.xml
-./gradlew --write-verification-metadata sha256 build cyclonedxBom -x test
+GRADLE_USER_HOME="$(mktemp -d)" ./gradlew --write-verification-metadata sha256 build cyclonedxBom -x test
+
+# Verify strictly
+./gradlew build --dependency-verification=strict --no-configuration-cache
 ```
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for full development guidelines.

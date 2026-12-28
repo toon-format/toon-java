@@ -5,6 +5,7 @@ import dev.toonformat.jtoon.util.StringValidator;
 import org.jspecify.annotations.Nullable;
 import tools.jackson.core.io.NumberOutput;
 import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.node.NumericNode;
 import java.math.BigDecimal;
 import java.util.Collection;
 import java.util.List;
@@ -74,6 +75,12 @@ public final class PrimitiveEncoder {
     private static String encodeNumber(final JsonNode value) {
         if (value.isIntegralNumber()) {
             return value.asString();
+        }
+
+        // Records and other objects are converted by Jackson, which keeps
+        // NaN and the infinities. TOON has no such numbers (spec §3).
+        if (value instanceof NumericNode number && number.isNaN()) {
+            return NULL_LITERAL;
         }
 
         // Preserve exact BigDecimal precision (spec §4.2) — do not round-trip
