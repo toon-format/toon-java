@@ -124,7 +124,7 @@ pmd {
     ruleSetFiles = files('pmd-rules.xml')
     ruleSets = [] // Disable default rulesets, use custom file only
     consoleOutput = true
-    ignoreFailures = true
+    ignoreFailures = false
 }
 
 tasks.pmdMain {
@@ -136,7 +136,7 @@ tasks.pmdMain {
 
 tasks.pmdTest {
     ruleSetFiles = files('pmd-rules-test.xml')
-    ignoreFailures = true
+    ignoreFailures = false
     reports {
         html.required = true
         xml.required = true
@@ -147,7 +147,7 @@ checkstyle {
     toolVersion = '10.12.5'
     configFile = file('checkstyle.xml')
     showViolations = true
-    ignoreFailures = true
+    ignoreFailures = false
 }
 
 dependencyCheck {
@@ -172,7 +172,7 @@ tasks.checkstyleMain {
 
 tasks.checkstyleTest {
     enabled = true
-    ignoreFailures = true
+    ignoreFailures = false
 }
 
 dependencies {
