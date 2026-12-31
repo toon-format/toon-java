@@ -1,28 +1,18 @@
 package dev.toonformat.jtoon.encoder;
 
 import static org.junit.jupiter.api.Assertions.*;
-import java.io.IOException;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.util.HashSet;
 import java.util.Set;
 import dev.toonformat.jtoon.EncodeOptions;
-import dev.toonformat.jtoon.KeyFolding;
-import dev.toonformat.jtoon.decoder.DecodeContext;
-import dev.toonformat.jtoon.normalizer.JsonNormalizer;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-import tools.jackson.core.JsonGenerator;
-import tools.jackson.core.JsonParser;
-import tools.jackson.core.JsonToken;
-import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.ObjectMapper;
 import tools.jackson.databind.node.ArrayNode;
 import tools.jackson.databind.node.JsonNodeFactory;
-import tools.jackson.databind.node.JsonNodeType;
 import tools.jackson.databind.node.ObjectNode;
-import tools.jackson.databind.node.ValueNode;
 
 /**
  * Test for the ObjectEncoder.

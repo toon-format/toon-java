@@ -3,7 +3,6 @@ package dev.toonformat.jtoon.validator;
 import static org.junit.jupiter.api.Assertions.*;
 import dev.toonformat.jtoon.DecodeOptions;
 import dev.toonformat.jtoon.Delimiter;
-import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
