@@ -65,8 +65,7 @@ public final class Headers {
      * @param content the line content to scan
      * @return the keyed header match, or null when the content is not a keyed header
      */
-    @Nullable
-    public static KeyedHeaderMatch matchKeyedArrayHeader(final String content) {
+    public static @Nullable KeyedHeaderMatch matchKeyedArrayHeader(final String content) {
         return scanHeader(content, true);
     }
 
@@ -80,13 +79,11 @@ public final class Headers {
      * @param content the line content to scan
      * @return the keyless header match, or null when the content is not a keyless header
      */
-    @Nullable
-    public static KeyedHeaderMatch matchKeylessKeyedHeader(final String content) {
+    public static @Nullable KeyedHeaderMatch matchKeylessKeyedHeader(final String content) {
         return scanHeader(content, false);
     }
 
-    @Nullable
-    private static KeyedHeaderMatch scanHeader(final String content, final boolean requireKey) {
+    private static @Nullable KeyedHeaderMatch scanHeader(final String content, final boolean requireKey) {
         final int n = content.length();
         final int keyEnd = scanKey(content, n, requireKey);
         if (keyEnd < 0) {
@@ -227,8 +224,7 @@ public final class Headers {
      * @param n       the content length
      * @return the parsed segment, or null for a malformed segment
      */
-    @Nullable
-    private static BracketSegment scanBracketSegment(final String content, final int start, final int n) {
+    private static @Nullable BracketSegment scanBracketSegment(final String content, final int start, final int n) {
         int i = start;
         if (i >= n || content.charAt(i) != '[') {
             return null;
@@ -284,8 +280,7 @@ public final class Headers {
      * @param n       the content length
      * @return the parsed segment, or null for a malformed field spec
      */
-    @Nullable
-    private static FieldSpecMatch scanFieldSpec(final String content, final int start, final int n) {
+    private static @Nullable FieldSpecMatch scanFieldSpec(final String content, final int start, final int n) {
         if (start >= n || content.charAt(start) != '{') {
             return new FieldSpecMatch(-1, start);
         }

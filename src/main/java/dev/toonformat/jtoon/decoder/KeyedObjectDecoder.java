@@ -192,7 +192,7 @@ public final class KeyedObjectDecoder {
         result.put(entryKey, entry);
     }
 
-    private static Delimiter delimiterFromChar(@Nullable final Character delimiter,
+    private static Delimiter delimiterFromChar(final @Nullable Character delimiter,
             final DecodeContext context) {
         if (delimiter == null) {
             return context.delimiter;

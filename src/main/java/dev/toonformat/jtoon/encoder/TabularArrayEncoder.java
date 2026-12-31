@@ -116,7 +116,7 @@ public final class TabularArrayEncoder {
      * Checks that a row value matches the field structure: primitives for leaf
      * fields, uniformly structured objects for nested field groups.
      */
-    private static boolean matchesField(final TabularField field, @Nullable final JsonNode value) {
+    private static boolean matchesField(final TabularField field, final @Nullable JsonNode value) {
         if (value == null) {
             return false;
         }
@@ -148,7 +148,7 @@ public final class TabularArrayEncoder {
      * @param depth   Indentation depth
      * @param options Encoding options
      */
-    public static void encodeArrayOfObjectsAsTabular(@Nullable final String prefix, final ArrayNode rows,
+    public static void encodeArrayOfObjectsAsTabular(final @Nullable String prefix, final ArrayNode rows,
             final List<TabularField> header, final LineWriter writer, final int depth,
             final EncodeOptions options) {
         final String headerStr = PrimitiveEncoder.formatHeader(rows.size(), prefix, header,

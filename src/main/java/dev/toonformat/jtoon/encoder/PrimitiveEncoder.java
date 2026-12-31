@@ -231,8 +231,8 @@ public final class PrimitiveEncoder {
      */
     public static String formatHeader(
         final int length,
-        @Nullable final String key,
-        @Nullable final List<TabularField> fields,
+        final @Nullable String key,
+        final @Nullable List<TabularField> fields,
         final String delimiter) {
         return HeaderFormatter.format(length, key, fields, delimiter);
     }

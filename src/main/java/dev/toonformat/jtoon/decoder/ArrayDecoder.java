@@ -243,8 +243,7 @@ public final class ArrayDecoder {
      * @param maxArraySize maximum allowed array size
      * @return extracted length from header, or null if not found
      */
-    @Nullable
-    private static Integer extractLengthFromHeader(final String header, final int maxArraySize) {
+    private static @Nullable Integer extractLengthFromHeader(final String header, final int maxArraySize) {
         final Matcher matcher = ARRAY_HEADER_PATTERN.matcher(header);
         if (matcher.find()) {
             final String lengthStr = matcher.group(2);

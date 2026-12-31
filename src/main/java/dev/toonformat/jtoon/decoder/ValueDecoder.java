@@ -47,8 +47,7 @@ public final class ValueDecoder {
      * @throws IllegalArgumentException if the input is invalid; non-strict mode
      *                                  relaxes only the checks the spec makes lenient
      */
-    @Nullable
-    public static Object decode(final String toon, final DecodeOptions options) {
+    public static @Nullable Object decode(final String toon, final DecodeOptions options) {
         if (toon == null) {
             return new LinkedHashMap<>();
         }

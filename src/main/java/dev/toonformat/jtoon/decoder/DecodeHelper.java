@@ -228,7 +228,7 @@ public final class DecodeHelper {
      * @param context      decode an object to deal with lines, delimiter, and options
      * @throws IllegalArgumentException in case there's a expansion conflict
      */
-    static void checkFinalValueConflict(final String finalSegment, @Nullable final Object existing,
+    static void checkFinalValueConflict(final String finalSegment, final @Nullable Object existing,
             final Object value, final DecodeContext context) {
         if (existing != null && context.options.strict()) {
             // Check for conflicts in strict mode

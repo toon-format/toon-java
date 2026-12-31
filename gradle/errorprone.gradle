@@ -60,6 +60,7 @@ tasks.withType(JavaCompile).configureEach {
         // ---- Tier-1 promotions: verified zero findings on main sources ----
         check('AddressSelection', 'ERROR')
         check('AlreadyChecked', 'ERROR')
+        check('AnnotationPosition', 'ERROR')
         check('AmbiguousMethodReference', 'ERROR')
         check('ArrayRecordComponent', 'ERROR')
         check('AssertFalse', 'ERROR')
@@ -227,6 +228,7 @@ tasks.withType(JavaCompile).configureEach {
         check('TryWithResourcesVariable', 'ERROR')
         check('TypeNameShadowing', 'ERROR')
         check('TypeParameterShadowing', 'ERROR')
+        check('TooManyParameters', 'ERROR')
         check('URLEqualsHashCode', 'ERROR')
         check('UndefinedEquals', 'ERROR')
         check('UngroupedOverloads', 'ERROR')
@@ -255,7 +257,16 @@ tasks.withType(JavaCompile).configureEach {
         check('VarWithPrimitive', 'ERROR')
         check('VariableNameSameAsType', 'ERROR')
         check('VoidUsed', 'ERROR')
+        check('WildcardImport', 'ERROR')
         check('WaitNotInLoop', 'ERROR')
+
+        // Tier-3 review, intentionally not enabled:
+        // ImmutableMemberCollection - suggests Guava ImmutableList; this library has no
+        //   Guava dependency and the flagged types are internal records.
+        // BooleanParameter - boolean options parameters are a deliberate API design
+        //   (16 findings in main, 82 in tests); would require parameter objects throughout.
+        // MissingDefault - contradicts UnnecessaryDefaultInEnumSwitch (exhaustive switches).
+        // Varifier - would push `var` usage, which is disabled above (PMD UseExplicitTypes).
 
         // ---- Checks enabled at WARN ----
         // Real findings today, tracked as cleanup work rather than blocking the build.
@@ -284,5 +295,7 @@ tasks.compileTestJava {
         // for getDeclaredMethod, where the explicit array is idiomatic.
         check('MethodCanBeStatic', 'OFF')
         check('ExplicitArrayForVarargs', 'OFF')
+        // `import static org.junit.jupiter.api.Assertions.*` is the test-wide convention.
+        check('WildcardImport', 'OFF')
     }
 }

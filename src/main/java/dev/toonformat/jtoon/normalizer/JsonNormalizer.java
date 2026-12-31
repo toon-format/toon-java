@@ -104,7 +104,7 @@ public final class JsonNormalizer {
      * @return The normalized JsonNode
      * @throws IllegalArgumentException if nesting depth exceeds MAX_DEPTH or circular reference detected
      */
-    public static JsonNode normalize(@Nullable final Object value) {
+    public static JsonNode normalize(final @Nullable Object value) {
         final int currentDepth = DEPTH_COUNTER.get();
         if (currentDepth > MAX_ALLOWED_NESTING_DEPTH) {
             DEPTH_COUNTER.remove();
@@ -118,7 +118,7 @@ public final class JsonNormalizer {
         }
     }
 
-    private static JsonNode normalizeInternal(@Nullable final Object value) {
+    private static JsonNode normalizeInternal(final @Nullable Object value) {
         if (value == null) {
             return NullNode.getInstance();
         } else if (value instanceof JsonNode jsonNode) {
@@ -159,8 +159,7 @@ public final class JsonNormalizer {
      * Attempts to normalize primitive types and their wrappers.
      * Returns null if the value is not a primitive type.
      */
-    @Nullable
-    private static JsonNode tryNormalizePrimitive(final Object value) {
+    private static @Nullable JsonNode tryNormalizePrimitive(final Object value) {
         return switch (value) {
             case String stringValue -> StringNode.valueOf(stringValue);
             case Boolean boolValue -> BooleanNode.valueOf(boolValue);
@@ -215,8 +214,7 @@ public final class JsonNormalizer {
      * Attempts to normalize BigInteger and BigDecimal.
      * Returns null if the value is not a big number type.
      */
-    @Nullable
-    private static JsonNode tryNormalizeBigNumber(final Object value) {
+    private static @Nullable JsonNode tryNormalizeBigNumber(final Object value) {
         if (value instanceof BigInteger bigInteger) {
             return normalizeBigInteger(bigInteger);
         } else if (value instanceof BigDecimal bigDecimal) {
@@ -241,8 +239,7 @@ public final class JsonNormalizer {
      * Attempts to normalize temporal types (date/time) to ISO strings.
      * Returns null if the value is not a temporal type.
      */
-    @Nullable
-    private static JsonNode tryNormalizeTemporal(final Object value) {
+    private static @Nullable JsonNode tryNormalizeTemporal(final Object value) {
         return switch (value) {
             case LocalDateTime ldt -> formatTemporal(ldt, DateTimeFormatter.ISO_LOCAL_DATE_TIME);
             case LocalDate ld -> formatTemporal(ld, DateTimeFormatter.ISO_LOCAL_DATE);
@@ -276,8 +273,7 @@ public final class JsonNormalizer {
      * Attempts to normalize collections (Collection and Map).
      * Returns null if the value is not a collection type.
      */
-    @Nullable
-    private static JsonNode tryNormalizeCollection(final Object value) {
+    private static @Nullable JsonNode tryNormalizeCollection(final Object value) {
         if (value instanceof Collection<?> collection) {
             return normalizeCollection(collection);
         } else if (value instanceof Map<?, ?> map) {
