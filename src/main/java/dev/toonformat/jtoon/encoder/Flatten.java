@@ -66,12 +66,11 @@ public final class Flatten {
      */
     // Keep the boxed parameter: this is public API and changing it would break binary compatibility.
     @SuppressWarnings("UnnecessaryBoxedVariable")
-    @Nullable
-    public static FoldResult tryFoldKeyChain(final String key,
+    public static @Nullable FoldResult tryFoldKeyChain(final String key,
                                                final JsonNode value,
                                                final Set<String> siblings,
-                                               @Nullable final Set<String> rootLiteralKeys,
-                                               @Nullable final String pathPrefix,
+                                               final @Nullable Set<String> rootLiteralKeys,
+                                               final @Nullable String pathPrefix,
                                                final Integer remainingDepth) {
         // Must be an object to begin folding
         if (!value.isObject() || remainingDepth <= 1) {

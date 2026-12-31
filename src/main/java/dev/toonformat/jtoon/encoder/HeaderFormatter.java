@@ -62,8 +62,8 @@ public final class HeaderFormatter {
      */
     public static String format(
             final int length,
-            @Nullable final String key,
-            @Nullable final List<TabularField> fields,
+            final @Nullable String key,
+            final @Nullable List<TabularField> fields,
             final String delimiter) {
         final HeaderConfig config = new HeaderConfig(length, key, fields, delimiter);
         return format(config);
@@ -82,8 +82,8 @@ public final class HeaderFormatter {
      */
     public static String formatKeyedHeader(
             final int count,
-            @Nullable final String key,
-            @Nullable final List<TabularField> fields,
+            final @Nullable String key,
+            final @Nullable List<TabularField> fields,
             final String delimiter) {
         final StringBuilder header = new StringBuilder();
 
@@ -99,7 +99,7 @@ public final class HeaderFormatter {
         return header.toString();
     }
 
-    private static void appendKeyIfPresent(final StringBuilder header, @Nullable final String key) {
+    private static void appendKeyIfPresent(final StringBuilder header, final @Nullable String key) {
         if (key != null) {
             header.append(PrimitiveEncoder.encodeKey(key));
         }
@@ -123,7 +123,7 @@ public final class HeaderFormatter {
 
     private static void appendFieldsIfPresent(
             final StringBuilder header,
-            @Nullable final Collection<TabularField> fields,
+            final @Nullable Collection<TabularField> fields,
             final String delimiter) {
         if (fields == null || fields.isEmpty()) {
             return;

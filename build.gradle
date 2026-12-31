@@ -25,6 +25,7 @@ description = 'Token-Oriented Object Notation (TOON) - A compact, human-readable
 
 // Apply external Gradle scripts
 apply from: 'gradle/publishing.gradle'
+apply from: 'gradle/errorprone.gradle'
 
 // Publishing guard: refuse to publish when no version was resolved from gradle.properties
 // or -Pversion. Covers every repository publish, including publishToMavenCentral, which reaches
@@ -123,7 +124,7 @@ pmd {
     ruleSetFiles = files('pmd-rules.xml')
     ruleSets = [] // Disable default rulesets, use custom file only
     consoleOutput = true
-    ignoreFailures = true
+    ignoreFailures = false
 }
 
 tasks.pmdMain {
@@ -135,7 +136,7 @@ tasks.pmdMain {
 
 tasks.pmdTest {
     ruleSetFiles = files('pmd-rules-test.xml')
-    ignoreFailures = true
+    ignoreFailures = false
     reports {
         html.required = true
         xml.required = true
@@ -146,7 +147,7 @@ checkstyle {
     toolVersion = '10.12.5'
     configFile = file('checkstyle.xml')
     showViolations = true
-    ignoreFailures = true
+    ignoreFailures = false
 }
 
 dependencyCheck {
@@ -157,7 +158,7 @@ dependencyCheck {
 }
 
 tasks.cyclonedxBom {
-    projectType = Component.Type.LIBRARY
+    projectType = org.cyclonedx.model.Component.Type.LIBRARY
     jsonOutput.set(file("build/reports/jtoon-bom.json"))
     xmlOutput.unsetConvention()
 }
@@ -171,7 +172,7 @@ tasks.checkstyleMain {
 
 tasks.checkstyleTest {
     enabled = true
-    ignoreFailures = true
+    ignoreFailures = false
 }
 
 dependencies {
@@ -198,76 +199,7 @@ dependencies {
 }
 
 // ---- NullAway / Error Prone Configuration ----
-import net.ltgt.gradle.errorprone.CheckSeverity
-import org.cyclonedx.model.Component
-
-tasks.withType(JavaCompile).configureEach {
-    options.errorprone {
-        // ---- NullAway ----
-        // NullAway as ERROR-Level for main source set
-        check('NullAway', CheckSeverity.ERROR)
-        // Annotate Packages
-        option('NullAway:AnnotatedPackages', 'dev.toonformat')
-        // Generated-Code ignore (Jackson, etc.)
-        option('NullAway:TreatGeneratedAsUnannotated', 'true')
-        // Read @NullMarked/@Nullable from JSpecify
-        option('NullAway:JSpecifyMode', 'true')
-
-        // ---- Checks promoted from WARN to ERROR ----
-        check('DefaultCharset', CheckSeverity.ERROR)
-        check('StringCaseLocaleUsage', CheckSeverity.ERROR)
-        check('UnusedVariable', CheckSeverity.ERROR)
-        check('UnusedMethod', CheckSeverity.ERROR)
-        check('UnnecessaryAssignment', CheckSeverity.ERROR)
-        check('UnicodeEscape', CheckSeverity.ERROR)
-        check('EqualsHashCode', CheckSeverity.ERROR)
-        check('UnnecessaryParentheses', CheckSeverity.ERROR)
-        check('ReferenceEquality', CheckSeverity.ERROR)
-        check('ObjectEqualsForPrimitives', CheckSeverity.ERROR)
-        check('EmptyCatch', CheckSeverity.ERROR)
-        check('FallThrough', CheckSeverity.ERROR)
-        check('DuplicateBranches', CheckSeverity.ERROR)
-        check('MissingCasesInEnumSwitch', CheckSeverity.ERROR)
-        check('PatternMatchingInstanceof', CheckSeverity.ERROR)
-        check('MissingOverride', CheckSeverity.ERROR)
-        check('MutablePublicArray', CheckSeverity.ERROR)
-        check('ExposedPrivateType', CheckSeverity.ERROR)
-        check('JdkObsolete', CheckSeverity.ERROR)
-        check('NullOptional', CheckSeverity.ERROR)
-        check('NullableOptional', CheckSeverity.ERROR)
-        check('TypeParameterUnusedInFormals', CheckSeverity.ERROR)
-        check('DeeplyNested', CheckSeverity.ERROR)
-        check('ReturnValueIgnored', CheckSeverity.ERROR)
-        // API hygiene for a published library
-        check('SystemOut', CheckSeverity.ERROR)
-        check('PrivateConstructorForUtilityClass', CheckSeverity.ERROR)
-        check('InterruptedExceptionSwallowed', CheckSeverity.ERROR)
-        check('BootclasspathShadowing', CheckSeverity.ERROR)
-
-        // ---- Checks enabled at WARN ----
-        // Real findings today, tracked as cleanup work rather than blocking the build.
-        check('UnnecessarilyFullyQualified', CheckSeverity.WARN)
-        check('UnnecessaryBoxedVariable', CheckSeverity.WARN)
-
-        // ---- Explicitly disabled ----
-        // Conflicts with Checkstyle FinalParameters 
-        disable('UnnecessaryFinal')
-        // Conflicts with PMD UseExplicitTypes
-        disable('Var')
-    }
-}
-
-// no NullAway for tests; exclude JMH-generated sources from ErrorProne
-tasks.compileTestJava {
-    options.errorprone {
-        disable('NullAway')
-        excludedPaths = '.*/build/generated/.*'
-        // Test fixtures such as TestPojos are deliberately non-instantiable holders of records.
-        check('PrivateConstructorForUtilityClass', CheckSeverity.OFF)
-        // Test code is not part of the published artifact; keep the compile log readable.
-        check('UnnecessarilyFullyQualified', CheckSeverity.OFF)
-    }
-}
+// Moved to gradle/errorprone.gradle (applied at the top of this file).
 
 // Check if running in CI or coverage is explicitly requested
 boolean isCi = System.getenv('CI') == 'true'

@@ -106,8 +106,7 @@ public final class JToon {
      * @throws IllegalArgumentException if the input is invalid; non-strict mode
      *                                  relaxes only the checks the spec makes lenient
      */
-    @Nullable
-    public static Object decode(final String toon) {
+    public static @Nullable Object decode(final String toon) {
         return decode(toon, DecodeOptions.DEFAULT);
     }
 
@@ -126,8 +125,7 @@ public final class JToon {
      *                                  relaxes only the checks the spec makes lenient
      * @throws NullPointerException if options is null
      */
-    @Nullable
-    public static Object decode(final String toon, final DecodeOptions options) {
+    public static @Nullable Object decode(final String toon, final DecodeOptions options) {
         Objects.requireNonNull(options, "DecodeOptions cannot be null");
         return ValueDecoder.decode(toon, options);
     }

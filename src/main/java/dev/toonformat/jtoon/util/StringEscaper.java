@@ -1,6 +1,7 @@
 package dev.toonformat.jtoon.util;
 
 import java.util.HexFormat;
+import java.util.Locale;
 
 /**
  * Handles string escaping for TOON format.
@@ -42,7 +43,7 @@ public final class StringEscaper {
                 case '\t' -> sb.append("\\t");
                 default -> {
                     if (c <= CONTROL_CHAR_MAX) {
-                        sb.append(String.format("\\u%04x", (int) c));
+                        sb.append(String.format(Locale.ROOT, "\\u%04x", (int) c));
                     } else {
                         sb.append(c);
                     }

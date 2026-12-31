@@ -52,7 +52,7 @@ public class ConformanceTest {
             try {
                 final EncodeTestFixture fixture = mapper.readValue(file, EncodeTestFixture.class);
                 return new EncodeTestFile(file, fixture);
-            } catch (Exception exception) {
+            } catch (RuntimeException exception) {
                 throw new RuntimeException("Failed to parse test fixture: " + file.getName(), exception);
             }
         }
@@ -135,7 +135,7 @@ public class ConformanceTest {
             try {
                 final DecodeTestFixture fixture = mapper.readValue(file, DecodeTestFixture.class);
                 return new DecodeTestFile(file, fixture);
-            } catch (Exception exception) {
+            } catch (RuntimeException exception) {
                 throw new RuntimeException("Failed to parse test fixture: " + file.getName(), exception);
             }
         }

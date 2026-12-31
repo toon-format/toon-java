@@ -7,6 +7,7 @@ import dev.toonformat.jtoon.util.StringEscaper;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 
 /**
@@ -110,7 +111,7 @@ public final class KeyDecoder {
                 // Conflict: existing is not a Map
                 if (context.options.strict()) {
                     throw new IllegalArgumentException(
-                        String.format("Path expansion conflict: %s is %s, cannot expand to object",
+                        String.format(Locale.ROOT, "Path expansion conflict: %s is %s, cannot expand to object",
                             segment, existing.getClass().getSimpleName()));
                 }
                 // LWW: overwrite with new nested object

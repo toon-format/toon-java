@@ -71,7 +71,7 @@ public final class KeyedObjectEncoder {
      * @param depth   Indentation depth
      * @param options Encoding options
      */
-    public static void encodeKeyedTabularObject(@Nullable final String prefix, final ObjectNode entries,
+    public static void encodeKeyedTabularObject(final @Nullable String prefix, final ObjectNode entries,
             final List<TabularField> fields, final LineWriter writer, final int depth,
             final EncodeOptions options) {
         final String headerStr = HeaderFormatter.formatKeyedHeader(entries.size(), prefix, fields,

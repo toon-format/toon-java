@@ -28,7 +28,7 @@ public final class ArrayEncoder {
      * @param depth   Indentation depth
      * @param options Encoding options
      */
-    public static void encodeArray(@Nullable final String key, final ArrayNode value,
+    public static void encodeArray(final @Nullable String key, final ArrayNode value,
             final LineWriter writer, final int depth, final EncodeOptions options) {
         final ArrayShape shape = classifyContents(value);
         switch (shape) {
@@ -109,7 +109,7 @@ public final class ArrayEncoder {
     /**
      * Encodes an empty array per spec §9.1: emitters SHOULD use key: [].
      */
-    private static void encodeEmptyArray(@Nullable final String key,
+    private static void encodeEmptyArray(final @Nullable String key,
             final LineWriter writer, final int depth, final EncodeOptions options) {
         if (key == null && depth == 0) {
             writer.push(depth, "[]");
@@ -129,7 +129,7 @@ public final class ArrayEncoder {
      * Encodes an array of objects: tabular when a uniform header is
      * detected, otherwise as list items.
      */
-    private static void encodeObjectArray(@Nullable final String key, final ArrayNode value,
+    private static void encodeObjectArray(final @Nullable String key, final ArrayNode value,
             final LineWriter writer, final int depth, final EncodeOptions options) {
         final List<TabularField> header = TabularArrayEncoder.detectTabularHeader(value);
         if (header.isEmpty()) {
@@ -196,7 +196,7 @@ public final class ArrayEncoder {
     /**
      * Encodes a primitive array inline: key[N]: v1,v2,v3.
      */
-    private static void encodeInlinePrimitiveArray(@Nullable final String prefix, final ArrayNode values,
+    private static void encodeInlinePrimitiveArray(final @Nullable String prefix, final ArrayNode values,
             final LineWriter writer, final int depth, final EncodeOptions options) {
         final String formatted = formatInlineArray(values, options.delimiter().toString(), prefix);
         writer.push(depth, formatted);
@@ -211,7 +211,7 @@ public final class ArrayEncoder {
      * @return the formatted inline array string
      */
     public static String formatInlineArray(final ArrayNode values, final String delimiter,
-            @Nullable final String prefix) {
+            final @Nullable String prefix) {
         final String header = PrimitiveEncoder.formatHeader(values.size(), prefix, null, delimiter);
 
         // Early return for empty arrays
@@ -239,7 +239,7 @@ public final class ArrayEncoder {
     /**
      * Encodes an array of primitive arrays as list items.
      */
-    private static void encodeArrayOfArraysAsListItems(@Nullable final String prefix, final ArrayNode values,
+    private static void encodeArrayOfArraysAsListItems(final @Nullable String prefix, final ArrayNode values,
             final LineWriter writer, final int depth, final EncodeOptions options) {
         final String header = PrimitiveEncoder.formatHeader(values.size(), prefix, null,
                                                             options.delimiter().toString());
@@ -256,7 +256,7 @@ public final class ArrayEncoder {
     /**
      * Encodes a mixed array (non-uniform) as list items.
      */
-    private static void encodeMixedArrayAsListItems(@Nullable final String prefix,
+    private static void encodeMixedArrayAsListItems(final @Nullable String prefix,
                                                     final ArrayNode items,
                                                     final LineWriter writer,
                                                     final int depth,

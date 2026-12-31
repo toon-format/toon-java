@@ -30,8 +30,7 @@ public final class ObjectMapperSingleton {
     /**
      * Holds the singleton ObjectMapper.
      */
-    @Nullable
-    private static volatile ObjectMapper instance;
+    private static volatile @Nullable ObjectMapper instance;
 
     private ObjectMapperSingleton() {
         throw new UnsupportedOperationException("Utility class cannot be instantiated");
