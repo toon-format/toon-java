@@ -2,6 +2,7 @@ package dev.toonformat.jtoon.decoder;
 
 import dev.toonformat.jtoon.Delimiter;
 import dev.toonformat.jtoon.util.Headers;
+import java.util.Locale;
 import org.jspecify.annotations.Nullable;
 import java.util.List;
 import java.util.Map;
@@ -121,7 +122,7 @@ public final class DecodeHelper {
 
         if (indentSize > 0 && leadingSpaces > 0 && leadingSpaces % indentSize != 0 && context.options.strict()) {
             throw new IllegalArgumentException(
-                String.format("Non-multiple indentation: %d leadingSpaces with indent=%d at line %d",
+                String.format(Locale.ROOT, "Non-multiple indentation: %d leadingSpaces with indent=%d at line %d",
                     leadingSpaces, indentSize, context.currentLine + 1));
         }
 
@@ -233,12 +234,12 @@ public final class DecodeHelper {
             // Check for conflicts in strict mode
             if (existing instanceof Map<?, ?> && !(value instanceof Map<?, ?>)) {
                 throw new IllegalArgumentException(
-                    String.format("Path expansion conflict: %s is object, cannot set to %s",
+                    String.format(Locale.ROOT, "Path expansion conflict: %s is object, cannot set to %s",
                         finalSegment, value.getClass().getSimpleName()));
             }
             if (existing instanceof List<?> && !(value instanceof List<?>)) {
                 throw new IllegalArgumentException(
-                    String.format("Path expansion conflict: %s is array, cannot set to %s",
+                    String.format(Locale.ROOT, "Path expansion conflict: %s is array, cannot set to %s",
                         finalSegment, value.getClass().getSimpleName()));
             }
         }

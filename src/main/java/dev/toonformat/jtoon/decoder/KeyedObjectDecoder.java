@@ -1,5 +1,6 @@
 package dev.toonformat.jtoon.decoder;
 
+import java.util.Locale;
 import org.jspecify.annotations.Nullable;
 import dev.toonformat.jtoon.Delimiter;
 import dev.toonformat.jtoon.util.Headers;
@@ -70,7 +71,7 @@ public final class KeyedObjectDecoder {
         // Spec §9.5: the declared entry count must match in strict mode
         if (context.options.strict() && result.size() != header.declaredLength()) {
             throw new IllegalArgumentException(
-                String.format("Keyed object entry count (%d) does not match declared length (%d)",
+                String.format(Locale.ROOT, "Keyed object entry count (%d) does not match declared length (%d)",
                               result.size(), header.declaredLength()));
         }
         return result;

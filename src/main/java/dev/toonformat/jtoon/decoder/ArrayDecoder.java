@@ -2,6 +2,7 @@ package dev.toonformat.jtoon.decoder;
 
 import dev.toonformat.jtoon.Delimiter;
 import dev.toonformat.jtoon.util.Headers;
+import java.util.Locale;
 import org.jspecify.annotations.Nullable;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -230,7 +231,7 @@ public final class ArrayDecoder {
         final Integer declaredLength = extractLengthFromHeader(header, maxArraySize);
         if (declaredLength != null && declaredLength != actualLength) {
             throw new IllegalArgumentException(
-                String.format("Array length mismatch: declared %d, found %d", declaredLength, actualLength));
+                String.format(Locale.ROOT, "Array length mismatch: declared %d, found %d", declaredLength, actualLength));
         }
     }
 

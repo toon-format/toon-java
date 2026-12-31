@@ -269,7 +269,7 @@ public final class ValueDecoder {
             // decode() already threw, or strict-mode structural failure
             // re-throw with wrapping for consistency
             throw new IllegalArgumentException("Failed to convert decoded value to JSON", e);
-        } catch (Exception e) {
+        } catch (RuntimeException e) {
             throw new IllegalArgumentException("Failed to convert decoded value to JSON: " + e.getMessage(), e);
         }
     }

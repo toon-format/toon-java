@@ -92,7 +92,7 @@ public final class JsonNormalizer {
         }
         try {
             return MAPPER.readTree(json);
-        } catch (Exception e) {
+        } catch (RuntimeException e) {
             throw new IllegalArgumentException("Invalid JSON: " + e.getMessage(), e);
         }
     }
@@ -316,7 +316,7 @@ public final class JsonNormalizer {
     private static JsonNode tryNormalizePojo(final Object value) {
         try {
             return MAPPER.valueToTree(value);
-        } catch (Exception e) {
+        } catch (RuntimeException e) {
             return NullNode.getInstance();
         }
     }

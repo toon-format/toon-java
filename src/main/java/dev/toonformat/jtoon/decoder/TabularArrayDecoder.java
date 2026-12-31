@@ -7,6 +7,7 @@ import java.util.Collections;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.regex.Matcher;
@@ -463,7 +464,7 @@ public final class TabularArrayDecoder {
         // Spec §9.3: each row must carry exactly one cell per leaf field
         if (values.size() != countLeaves(fields)) {
             throw new IllegalArgumentException(
-                String.format("Tabular row value count (%d) does not match header leaf-field count (%d)",
+                String.format(Locale.ROOT, "Tabular row value count (%d) does not match header leaf-field count (%d)",
                               values.size(), countLeaves(fields)));
         }
 

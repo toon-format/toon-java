@@ -2,6 +2,7 @@ package dev.toonformat.jtoon.encoder;
 
 import dev.toonformat.jtoon.util.StringEscaper;
 import dev.toonformat.jtoon.util.StringValidator;
+import java.util.Locale;
 import org.jspecify.annotations.Nullable;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.node.NumericNode;
@@ -185,7 +186,7 @@ public final class PrimitiveEncoder {
             final int codePoint = value.codePointAt(index);
             if (Character.getType(codePoint) == Character.SURROGATE) {
                 throw new IllegalArgumentException(String.format(
-                    "Cannot encode string containing an unpaired surrogate U+%04X at index %d", codePoint, index));
+                    Locale.ROOT, "Cannot encode string containing an unpaired surrogate U+%04X at index %d", codePoint, index));
             }
             index += Character.charCount(codePoint);
         }
