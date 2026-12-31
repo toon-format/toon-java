@@ -1,0 +1,83 @@
+// Error Prone / NullAway Configuration
+// Applied from build.gradle via `apply from: 'gradle/errorprone.gradle'`.
+// The net.ltgt.errorprone plugin must be applied in build.gradle's plugins
+// block before this script runs; this file only configures its options.
+// Configuration uses tasks.withType(...).configureEach so it stays lazy and
+// compatible with the Gradle configuration cache (gradle.properties).
+
+// An applied script is compiled separately and does not inherit the
+// plugins-block classpath, so referencing net.ltgt...CheckSeverity (import
+// or FQCN) fails here. Pass severities as strings instead; Groovy coerces
+// them to the plugin's CheckSeverity enum at the check(...) call.
+
+tasks.withType(JavaCompile).configureEach {
+    options.errorprone {
+        // ---- NullAway ----
+        // NullAway as ERROR-Level for main source set
+        check('NullAway', 'ERROR')
+        // Annotate Packages
+        option('NullAway:AnnotatedPackages', 'dev.toonformat')
+        // Generated-Code ignore (Jackson, etc.)
+        option('NullAway:TreatGeneratedAsUnannotated', 'true')
+        // Read @NullMarked/@Nullable from JSpecify
+        option('NullAway:JSpecifyMode', 'true')
+
+        // ---- Checks promoted from WARN to ERROR ----
+        check('DefaultCharset', 'ERROR')
+        check('StringCaseLocaleUsage', 'ERROR')
+        // 'YYYY' is the week-based year, not the calendar year ('yyyy'):
+        // dates around New Year silently shift by a year. Only correct when a
+        // week-based-year field is actually intended.
+        check('MisusedWeekYear', 'ERROR')
+        check('UnusedVariable', 'ERROR')
+        check('UnusedMethod', 'ERROR')
+        check('UnnecessaryAssignment', 'ERROR')
+        check('UnicodeEscape', 'ERROR')
+        check('EqualsHashCode', 'ERROR')
+        check('UnnecessaryParentheses', 'ERROR')
+        check('ReferenceEquality', 'ERROR')
+        check('ObjectEqualsForPrimitives', 'ERROR')
+        check('EmptyCatch', 'ERROR')
+        check('FallThrough', 'ERROR')
+        check('DuplicateBranches', 'ERROR')
+        check('MissingCasesInEnumSwitch', 'ERROR')
+        check('PatternMatchingInstanceof', 'ERROR')
+        check('MissingOverride', 'ERROR')
+        check('MutablePublicArray', 'ERROR')
+        check('ExposedPrivateType', 'ERROR')
+        check('JdkObsolete', 'ERROR')
+        check('NullOptional', 'ERROR')
+        check('NullableOptional', 'ERROR')
+        check('TypeParameterUnusedInFormals', 'ERROR')
+        check('DeeplyNested', 'ERROR')
+        check('ReturnValueIgnored', 'ERROR')
+        // API hygiene for a published library
+        check('SystemOut', 'ERROR')
+        check('PrivateConstructorForUtilityClass', 'ERROR')
+        check('InterruptedExceptionSwallowed', 'ERROR')
+        check('BootclasspathShadowing', 'ERROR')
+
+        // ---- Checks enabled at WARN ----
+        // Real findings today, tracked as cleanup work rather than blocking the build.
+        check('UnnecessarilyFullyQualified', 'WARN')
+        check('UnnecessaryBoxedVariable', 'WARN')
+
+        // ---- Explicitly disabled ----
+        // Conflicts with Checkstyle FinalParameters 
+        disable('UnnecessaryFinal')
+        // Conflicts with PMD UseExplicitTypes
+        disable('Var')
+    }
+}
+
+// no NullAway for tests; exclude JMH-generated sources from ErrorProne
+tasks.compileTestJava {
+    options.errorprone {
+        disable('NullAway')
+        excludedPaths = '.*/build/generated/.*'
+        // Test fixtures such as TestPojos are deliberately non-instantiable holders of records.
+        check('PrivateConstructorForUtilityClass', 'OFF')
+        // Test code is not part of the published artifact; keep the compile log readable.
+        check('UnnecessarilyFullyQualified', 'OFF')
+    }
+}
