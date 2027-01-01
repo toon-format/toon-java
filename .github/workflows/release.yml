@@ -146,7 +146,7 @@ jobs:
       - name: Generate JaCoCo Badge
         if: steps.skip_duplicate.outputs.skip != 'true'
         continue-on-error: true
-        uses: cicirello/jacoco-badge-generator@v2.12.1
+        uses: cicirello/jacoco-badge-generator@v2.13.0
         with:
           jacoco-csv-file: build/reports/jacoco/test/jacocoTestReport.csv
           badges-directory: .github/badges
